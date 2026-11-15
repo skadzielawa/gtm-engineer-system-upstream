@@ -1,0 +1,7 @@
+date,category,tool,description,units,unit_cost,amount,currency,billing,start,end,notes
+2026-11-05,domains,example registrar,4 sending domains (made up),4,14,,USD,yearly,2026-11-05,,illustrative numbers only
+2026-11-05,mailboxes,example mailbox provider,8 mailboxes (made up),8,4.5,,USD,monthly,2026-11-05,,illustrative numbers only
+2026-11-05,warmup,example warmup tool,8 mailboxes warmed (made up),8,10,,USD,monthly,2026-11-05,,illustrative numbers only
+2026-11-08,verification,example verifier,verify 520 emails (made up),520,0.008,,USD,one_off,,,about 1 credit per email, illustrative
+2026-11-09,data,example finder,contact finder test on 10 rows (made up),10,0.1,,USD,one_off,,,sample test before the full run
+2026-11-10,sequencer,example sequencer,monthly plan (made up),1,39,,USD,monthly,2026-11-10,,illustrative numbers only

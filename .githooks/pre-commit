@@ -1,0 +1,12 @@
+#!/bin/sh
+# Safety check before every commit. Turned on by: git config core.hooksPath .githooks
+# Needs Python 3. If Python is missing, the commit is stopped on purpose.
+ROOT="$(git rev-parse --show-toplevel)"
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 -I "$ROOT/scripts/precommit_check.py"
+elif command -v python >/dev/null 2>&1; then
+  exec python -I "$ROOT/scripts/precommit_check.py"
+else
+  echo "Safety check needs Python 3. Install it, then commit again." >&2
+  exit 1
+fi

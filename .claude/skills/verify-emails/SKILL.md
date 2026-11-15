@@ -1,0 +1,39 @@
+---
+name: verify-emails
+description: >
+  Verify the emails in a contacts CSV with the person's own verifier account
+  (ZeroBounce by default), add an email_status column, and produce a send list of
+  verified addresses only. Use after contact-data, or when someone says "verify
+  my emails", "clean my list", "check bounces", "is this list safe to send". Uses
+  a bundled script that does nothing unless told to.
+---
+
+# Verify emails
+
+No verified status, no send. Verification is cheaper bought directly with the person's own API key than done inside Clay (Tim's session: roughly 3 to 4 times cheaper). This skill checks the list, marks each address, and builds the send list.
+
+## Rules
+
+1. Read `clients/<client>/tools.md` and `STACK.md` for the verifier (the client file wins). Default is ZeroBounce, key `ZEROBOUNCE_API_KEY` in `.env`. If the person uses another verifier, export the CSV from it and use Step 6 instead.
+2. **The key goes in `.env`, never in the chat.** If it is missing, tell them how to add it and stop.
+3. **Approval gate.** Verification spends credits. Show: rows to check, estimated credits (about 1 per email, check their plan), and the balance if they are happy for the free balance call. Ask for a clear yes. Test on 10 rows first, show the result mix, ask again, then run the rest.
+4. Never overwrite the input file. The script writes `<name>-verified.csv`.
+5. Do not send, upload or load anything from this skill. It only produces files.
+6. Never touch the script's safe defaults: with no flags it makes no calls.
+7. Contact data is personal data. Keep files inside the client folder in a private repo.
+8. No em dashes or en dashes.
+
+## Steps
+
+1. Pick the file, normally `clients/<client>/lists/<date>-contacts.csv` from `contact-data`. It needs an `email` column.
+2. Dry run (no calls, no cost):
+   `python3 -I .claude/skills/verify-emails/scripts/verify_zerobounce.py <file>`
+   Show the row count and estimated credits.
+3. Ask whether to check the balance, then run `--credits` if yes (a free call).
+4. Ask for approval, then verify 10 rows: add `--run --limit 10`. Show the mix of verified, catch-all, risky and invalid.
+5. If the mix looks sane, ask for approval for the rest and run `--run`.
+6. Statuses written to `email_status`: `verified`, `catch-all`, `risky`, `invalid`, `unverified` (a call failed, retry later). Do-not-mail, abuse and spamtrap results are saved as `invalid` and must never be sent to or re-added.
+7. Build the send list: only rows with `email_status = verified`. Save it as `clients/<client>/lists/<date>-send-list.csv`. Catch-all and risky stay out of the first send. Report the counts and the share removed.
+8. Add every `invalid` address to the suppression list (database `suppressions` table if `loop-gtm` is set up, otherwise `clients/<client>/lists/suppressions.csv`).
+9. After a paid run, offer to log the spend in `clients/<client>/costs.csv` (category `verification`, about 1 credit per email), only what the person confirms.
+10. Next step: `load-sequencer`.
