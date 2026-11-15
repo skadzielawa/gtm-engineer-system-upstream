@@ -65,7 +65,8 @@ Rules that go with it:
 - Mobiles: one provider is enough to start.
 
 ### Email verification
-- Buy directly (for example ZeroBounce) and connect it with your own API key. Tim's point: verifying inside Clay costs roughly 3 to 4 times the direct price.
+- Free start: Reoon (https://www.reoon.com/email-verifier/, up to 600 free verifications a month, bulk CSV upload; lifetime deal at https://appsumo.com/products/reoon-email-verifier/). Use `import_reoon.py` in `verify-emails` to bring its results back in. Also use a catch-all verifier for catch-all rows.
+- Or buy directly (for example ZeroBounce) and connect it with your own API key. Tim's point: verifying inside Clay costs roughly 3 to 4 times the direct price.
 - No verified status, no send. Catch-all handling belongs to the deliverability session.
 
 ### Domains and mailboxes
@@ -87,7 +88,7 @@ Rules that go with it:
 - A spreadsheet is fine at the start. Attio and HubSpot are the usual next steps.
 
 ### Database
-- Supabase. Louis's figures: about a $25 a month plan, 7 clients, roughly 50 to 70k companies and 150 to 200k prospects per client project. Skip it for a first client. Worth it once there are 3+ clients or any 100k+ TAM, because it stops you paying to re-find and re-verify the same people. It also feeds `loop-gtm`.
+- Supabase. Louis's figures: about a $25 a month plan, 7 clients, roughly 50 to 70k companies and 150 to 200k prospects per client project. Skip it for a first client. Worth it once there are 3+ clients or 50k+ contacts per month reached out to, because it stops you paying to re-find and re-verify the same people. It also feeds `loop-gtm`.
 - Do not make a client sign up for their own free account just to hold your data.
 
 ### Clay

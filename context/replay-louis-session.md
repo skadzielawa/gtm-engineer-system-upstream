@@ -5,7 +5,7 @@ Louis van Wyk's session on 11 Nov 2026 (Clay GTM Engineer Cohort #1, "Claude Cod
 **What each tool is for, in one line each**
 - **Claude Code** does the work, using the skills in this repo.
 - **GitHub** is the filing cabinet: your context, notes, lists and copy, so nothing is lost between chats. Keep it **private**.
-- **Supabase** is the shared database for a big market. Optional until you have 3+ clients or a 100k+ TAM.
+- **Supabase** is the shared database for a big market. Optional until you have 3+ clients or 50k+ contacts per month reached out to.
 - **Obsidian** is your second brain for what has worked, as plain markdown.
 - **Your sequencer** (PlusVibe, SmartLead, Instantly) does the sending. Claude never starts a campaign.
 

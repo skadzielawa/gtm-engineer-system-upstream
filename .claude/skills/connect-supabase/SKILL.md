@@ -69,7 +69,7 @@ Say: "Your list now lives in Supabase. Next time, Claude can check it so you nev
 ## Cost and timing (from Louis van Wyk, 11 Nov 2026)
 
 - About a $25 a month plan covered 7 clients, with roughly 50 to 70k companies and 150 to 200k prospects per client project. Check current pricing, it changes.
-- Skip it for your first client. It is worth it once you have 3+ clients or any 100k+ TAM, because it stops you paying to re-find and re-verify the same people.
+- Skip it for your first client. It is worth it once you have 3+ clients or 50k+ contacts per month reached out to, because it stops you paying to re-find and re-verify the same people.
 - Do not make a client sign up for their own free account to hold your data.
 - Keys go in `.env` (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`), never in the chat or in Git.
 

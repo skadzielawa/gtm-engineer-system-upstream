@@ -29,7 +29,7 @@ The last step before sending. It checks that everything upstream is done, prepar
 | 1 | Strategy is complete | `strategy.md`, all five sections filled |
 | 2 | Offer passes the 5 criteria and the cold-email-safe test | `client.md`, `offer-builder` |
 | 3 | Copy was written by `copywriter` and humanized | `copy/<date>-<campaign>.md` |
-| 4 | Every email follows the rules: under 80 words, one question, no dashes, no hype words, no unresolved `{{variables}}`, last email says it is the last | the copy file |
+| 4 | Every email follows the client's `style_guide.json` (word counts, banned phrases, call to action ladder), no dashes or exclamation marks, no unresolved `{{variables}}`, spintax checked with `check_spintax.py` if used, last email says it is the last | the copy file |
 | 5 | Variables match columns in the send list | send list header |
 | 6 | Sign-off and company name are right (brand is Unlock GTME for our own copy, the client's name for client copy) | the copy file |
 | 7 | Contacts are verified only | `<date>-send-list.csv`, every row `verified` |

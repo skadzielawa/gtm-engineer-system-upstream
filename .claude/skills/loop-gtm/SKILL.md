@@ -13,7 +13,7 @@ description: >
 
 The idea (Louis van Wyk, 11 Nov 2026): find and verify your whole market once, store it, and keep cycling the same people through improved campaigns instead of building new lists. Finding and verifying emails is the expensive part, recontacting is nearly free, and replies tell you how to improve the copy.
 
-**Louis's and ours.** The loop idea, the twice-daily sync, the 14 to 30 day timer, the eligible pool and the "worth it from 3+ clients or a 100k+ TAM" advice are his. The state machine, the suppression rules, the 3-attempt cap and the script are ours. No public code for the Loop exists (we searched), so the script was built here and tested offline.
+**Louis's and ours.** The loop idea, the twice-daily sync, the 14 to 30 day timer, the eligible pool and the "worth it from 3+ clients or 50k+ contacts per month reached out to" advice are his. The state machine, the suppression rules, the 3-attempt cap and the script are ours. No public code for the Loop exists (we searched), so the script was built here and tested offline.
 
 ## What works today, and what does not (honest status)
 

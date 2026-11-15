@@ -7,7 +7,7 @@ Built from Louis van Wyk's GTM List Lab, the Obsidian skills pack, the Humanizer
 - **Claude Code** does the work, using the skills in `.claude/skills/`.
 - **GitHub** saves everything so nothing gets lost. Keep the repo **private**: it holds lists, call notes and contact data.
 - **Your own tools** (call recorder, data, email verifier, sequencer, and the cohort free tools if you are in the cohort) are recorded in `STACK.md`. Keys live in a local `.env`.
-- **Supabase** (optional, worth it at 3+ clients or a 100k+ TAM) is the shared database and the engine behind the Loop.
+- **Supabase** (optional, worth it at 3+ clients or 50k+ contacts per month reached out to) is the shared database and the engine behind the Loop.
 
 Read `CLAUDE.md` first. It is the operating manual. For the bigger picture of how a cold outbound system fits together, read `context/outbound-system.md`.
 
@@ -39,11 +39,11 @@ Read CLAUDE.md, then help me set up. I am a beginner. Run these in order and ask
 | 3 | `offer-builder`, then `mafia-offer` | A tight, cold-email-safe offer and a reframed opener |
 | 3 | `list-builder` (`cohort-databases` for cohort members, `clay-table-planner` if you use Clay) | 10 to 20 scored companies, up to 2 people each |
 | 3 | `contact-data`, then `verify-emails` | Real emails, free sources first, paid with approval, verified only in the send list |
-| 3 | `new-campaign`, then `copywriter` | A campaign brief and humanized emails |
+| 3 | `new-campaign`, then `copywriter`, then `spintax` | A campaign brief, humanized emails and checked wording variants |
 | 3 | `inbox-deliverability` | Sending domains, mailboxes, DNS and warmup with the community's InboxKit, then free checks |
 | 3 | `load-sequencer` | A 12 point pre-send gate and a paused campaign or import file |
 | 3 | `campaign-report` | Reply rate, positive replies, meetings, next actions |
-| 3 | `loop-gtm` | The Loop: a tested script that suppresses first, parks non-responders for 14 to 30 days, and returns them to the eligible pool (3+ clients or a 100k+ TAM) |
+| 3 | `loop-gtm` | The Loop: a tested script that suppresses first, parks non-responders for 14 to 30 days, and returns them to the eligible pool (3+ clients or 50k+ contacts per month reached out to) |
 | Any time | `sync-calls` | Call notes in `clients/<slug>/calls/` and proposed updates to `client.md` |
 | Any time | `process-to-skill` | Map a process, `grill-me`, tickets, build it one ticket per fresh chat, package it as a skill |
 | Any time | `setup-obsidian` | Your second brain in `brain/` |
@@ -72,7 +72,7 @@ context/
   whimsical-process-map-homework.md   the process-map homework
   recommended-skills.md       outside skills mentioned in the sessions, not installed
 playbooks/
-  hafsa-khalid-copywriting.md research-first copywriting rules
+  hafsa-khalid-copywriting.md research-first copywriting, reading material
   hormozi-wiki/               offer and sales frameworks, reading material (see its NOTICE.md)
 clients/
   _template/                  blank client.md, strategy.md and tools.md

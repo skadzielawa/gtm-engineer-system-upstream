@@ -32,7 +32,7 @@ This isn't a guess. It's built from the real applicant data across this cohort: 
 
 - **Repo shape:** MULTIPLE client folders, one per client, all living inside the same repo (`clients/<client-a>/`, `clients/<client-b>/`, etc.), sharing the same skills library. This is the structure Louis demoed live.
 - **What's different for you:** Phase 1 (GTM Strategy) runs separately, in full, for EVERY client. Never reuse one client's Market/Segment/Persona/Angle table for another client, even in the same industry, their SAM and offer are different. Your `strategy.md` and `client.md` both live inside each client's own subfolder.
-- **At scale (3+ clients, or any client with a 100k+ TAM):** this is the point Louis flagged where Supabase becomes worth setting up, instead of re-enriching the same companies per client, you hold one shared pool of verified data and pull from it per client.
+- **At scale (3+ clients, or 50k+ contacts per month reached out to):** this is the point Louis flagged where Supabase becomes worth setting up, instead of re-enriching the same companies per client, you hold one shared pool of verified data and pull from it per client.
 - **Watch out for:** the Claude.md instinct is to "just copy what worked for client A onto client B." Resist it until Phase 1 is done for client B specifically, that's the whole point of running the segmentation framework per client instead of once for your agency.
 
 ### Bucket D: Aspiring GTM Engineer / Job-Seeker (No Company Yet)
@@ -73,7 +73,7 @@ Answer these three questions, in order:
 | Who is the "client" | Yourself | Your employer | Each paying client | A real company you chose |
 | Phase 1 run how often | Once | Once (revisit if the product/market shifts) | Once per client, never shared | Once, for the practice client |
 | Offer-builder constraints | Full control | Constrained by employer's pricing/positioning | Full control, per client | Full control, but keep it realistic |
-| When Supabase matters | Rarely needed early | Depends on company's existing data scale | Once you pass ~3 clients or 100k+ TAM | Not yet, focus on one clean build |
+| When Supabase matters | Rarely needed early | Depends on company's existing data scale | Once you pass ~3 clients or 50k+ contacts per month reached out to | Not yet, focus on one clean build |
 | End goal of the repo | A working outbound engine for your business | A working outbound engine for your employer | A scalable, repeatable multi-client operation | A portfolio piece to get hired or land client #1 |
 
 ---

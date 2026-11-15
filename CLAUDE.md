@@ -25,7 +25,7 @@ Run the `find-bucket` skill before anything else. It asks three questions and wr
 |---|---|---|---|
 | A, Founder | Building outbound for their own company | 1 (yourself) | Once, on your own product. Do not skip it because "I know my business" |
 | B, In-house | Employed at, or joining, one company | 1 (your employer) | Once. Use internal case studies and CRM data in MPH Step 1, and test marketing's personas against what actually gets replies |
-| C, Agency | Several clients, or aiming to | Many, one per client | Once per client, in full, never copied between clients. At 3+ clients or any 100k+ TAM, set up Supabase |
+| C, Agency | Several clients, or aiming to | Many, one per client | Once per client, in full, never copied between clients. At 3+ clients or 50k+ contacts per month reached out to, set up Supabase |
 | D, Job-seeker | No company yet | 1 (a real practice client) | Once. The practice client must be a real company, never invented. The result is your portfolio |
 
 Buckets can change (D to B or C, A to C, B to C). Update `BUCKET.md` when they do. Never carry a former employer's client folder into a new repo.
@@ -173,7 +173,7 @@ Alongside the GitHub repo, keep an Obsidian vault as the persistent "company bra
 
 ### 2.3 Tools
 
-Follow `connect-github`, `connect-clay`, and `connect-supabase` (from the skills library below) to get the core stack running: GitHub for version control and skill sharing, Clay for enrichment and list building, Supabase as the structured, queryable data layer once you're past three clients or 100k+ TAM.
+Follow `connect-github`, `connect-clay`, and `connect-supabase` (from the skills library below) to get the core stack running: GitHub for version control and skill sharing, Clay for enrichment and list building, Supabase as the structured, queryable data layer once you're past three clients or 50k+ contacts per month reached out to.
 
 ---
 
@@ -184,14 +184,15 @@ Run these in order, using the skill for each named in brackets:
 1. **New client setup** `[new-client]`: interview or read-site to write `client.md`: basics, ICP (now informed by Phase 1's segment/persona work, not guessed fresh), offer, proof, tone, exclusions.
 2. **Offer check** `[offer-builder]`, then `[mafia-offer]` to reframe the cold opener: before writing any copy, run the 7-question interview and check the offer against the 5 readiness criteria: specific result plus timeframe, buyer can picture the steps, real proof exists, risk sits with the seller not the buyer, and there's one small first ask. No price in the outreach line itself.
 3. **List building** `[list-builder]`: understand the ICP first (company-level fields, contact-level fields, triggers), then choose the method and the tools you already have (six methods, most ICPs need two or more), then QA a small sample (5 then 10 companies, spot check by hand, compare two providers or a waterfall with `compare_providers.py`) before you scale. Cohort members can start from the free databases (`[cohort-databases]`, cohort login needed, offered to Buckets A and C, and to B and D if they provide lead gen or GTM services). Build outside Clay, then bring the list in. Never invent emails or phones. Dedupe by domain.
-3b. **Contact data and verification** `[contact-data]` then `[verify-emails]`: free sources first (the client's own lists, public company pages), then paid finders only with approval and a 10 row test, then verify with the person's own verifier key. Only `verified` addresses go in the send list. Never pattern-guess an address. For Clay builds, plan with `[clay-table-planner]` (Input, Clay Action, Output) first.
+3b. **Contact data and verification** `[contact-data]` then `[verify-emails]`: free sources first (the client's own lists, public company pages), then paid finders only with approval and a 10 row test, then verify with the person's own verifier key (Reoon has a free route, ZeroBounce works with an API key). Only `verified` addresses go in the send list. Never pattern-guess an address. For Clay builds, plan with `[clay-table-planner]` (Input, Clay Action, Output) first.
 4. **Campaign brief** `[new-campaign]`: turn client.md plus the list into 1-2 segments and a 3-email sequence outline (day 1, day 3, day 7), using the Angle from Phase 1 as the hook for email 1 and the Messaging Hook from the Persona x Tier Matrix for any additional personas being contacted at the same account.
-5. **Copywriting** `[copywriter]`: write the actual emails, applying `playbooks/hafsa-khalid-copywriting.md`. Under 80 words, ONE question per email, lowercase 2-4 word subject line, opens on them not us, doesn't name our company in the intro, neutral observations (no praise or flattery), low-commitment specific CTA, simple words, uses `{{first_name}}`/`{{company_name}}` variables, no dashes or exclamation marks, only real proof. Every follow-up must add something new and the last email says it is the last. Write an A/B pair for email 1. Before saving, run her 4C check (clear, concise, credible, conversational) and 3-check (length, simplicity, self-interest: would I reply if I were them?). For the first draft, write 3 versions for one real named prospect with no placeholders, then turn the pattern into variables. If the person has Twain (cohort tool, AI copywriting), `copywriter` can learn Twain's style from a few of its outputs and write after it with Claude.
+5. **Copywriting** `[copywriter]`: write the actual emails with Tim's copywriting method. It reads `clients/<client>/style_guide.json` first (word counts, subject style, opener, call to action ladder, banned phrases, proof allowed) and creates it from `clients/_template/style_guide.json` if it is missing. Observation plus give first, one job per email, a small micro-commitment in email 1 and never a calendar link in emails 1 and 2, no dashes or exclamation marks, only real proof, and never a fact that does not trace to a real field for that person. Every follow-up adds something new and the last email says it is the last. Show 5 real people with every email before generating the rest. Run the 3-check (length, simplicity, self-interest: would I reply if I were them?). If the person has Twain (cohort tool, AI copywriting), `copywriter` can learn Twain's style from a few of its outputs and write after it with Claude.
 6. **Humanizer pass** `[humanizer]`: run every email, every LinkedIn message, every client-facing document through `/humanizer` before it's considered final. It checks for 26 patterns that make text sound AI-written (forced triads, "not X but Y" contrasts, dashes as a universal connector, one-line dramatic closers, decorative bold, and more) and rewrites without changing what the copy says. If you have samples of your own writing, feed them in first so it matches your voice instead of a generic one.
-6a. **Sending setup** `[inbox-deliverability]`: sending domains, mailboxes, DNS and warmup with the community's InboxKit (the person buys, Claude never does), then the DNS and copy checks. Each client can use a different sequencer or LinkedIn tool, recorded in `clients/<client>/tools.md`.
-6b. **Load the sequencer** `[load-sequencer]`: run the 12 point pre-send gate (strategy complete, offer passes, copy humanized, rules followed, contacts verified, suppressions applied, a human read a 5 person preview), then build the import file or load the campaign **paused**. Starting a campaign is always a human action.
+6a. **Spintax** `[spintax]`: once the copy is final and humanized, add random wording variants in the right syntax for the sequencer (PlusVibe `{{random|a|b}}`, SmartLead and Instantly `{a|b}`) so no two sends are identical. The bundled checker expands every combination and flags dashes, exclamation marks, extra question marks and anything over the word count. Never spin variables, numbers or names.
+6b. **Sending setup** `[inbox-deliverability]`: sending domains, mailboxes, DNS and warmup with the community's InboxKit (the person buys, Claude never does), then the DNS and copy checks. Each client can use a different sequencer or LinkedIn tool, recorded in `clients/<client>/tools.md`.
+6c. **Load the sequencer** `[load-sequencer]`: run the 12 point pre-send gate (strategy complete, offer passes, copy humanized, rules followed, contacts verified, suppressions applied, a human read a 5 person preview), then build the import file or load the campaign **paused**. Starting a campaign is always a human action.
 7. **Reporting** `[campaign-report]`: once a campaign has run, turn the export into reply rate, positive-reply rate, and meetings booked, with next actions. Feed what worked back into the Persona x Tier Matrix (MPH Step 9). Testing rules (Hafsa Khalid): email 1 is the test variable (tone, trigger, CTA) while emails 2 and 3 stay fixed; test each strategy on 1,000+ leads and wait for the campaign to finish before judging; turn the top 3 email 1s into the next sequence; rotate copy every 2 to 3 months. After each round ask: was this a copy problem or a targeting problem? (Open rate shows topic relevance, click rate shows clarity of value, reply rate shows offer strength.)
-8. **Loop** `[loop-gtm]`: at 3+ clients or a 100k+ TAM, run the Loop GTM motion with the bundled script (local database, PlusVibe and Instantly pulls, SmartLead from an export). Suppress unsubscribes, stop replies, recipient bounces and plain "not interested" first and permanently, park non-responders for 14 to 30 days, return them to the eligible pool (3 attempts maximum, new copy every pass), and let positive replies leave the loop for a human. Dry run for the first week, and a human loads and starts every campaign.
+8. **Loop** `[loop-gtm]`: at 3+ clients or 50k+ contacts per month reached out to, run the Loop GTM motion with the bundled script (local database, PlusVibe and Instantly pulls, SmartLead from an export). Suppress unsubscribes, stop replies, recipient bounces and plain "not interested" first and permanently, park non-responders for 14 to 30 days, return them to the eligible pool (3 attempts maximum, new copy every pass), and let positive replies leave the loop for a human. Dry run for the first week, and a human loads and starts every campaign.
 
 ---
 
@@ -222,7 +223,7 @@ Something not working? Read `context/troubleshooting.md` before asking for help.
 | `cohort-databases` | Unlock GTME | Filters the free cohort databases (coach.unlockgtme.com/downloads) to your ICP |
 | `playbooks/hormozi-wiki/` | cdeistopened | Offer, lead gen and sales frameworks as reading material. No licence file; included by Tim's decision, see `THIRD_PARTY_NOTICES.md` |
 | `contact-data` | Unlock GTME | Free-first path to real emails and phones, paid only with approval |
-| `verify-emails` | Unlock GTME | Verifies emails with your own ZeroBounce key, builds the verified send list |
+| `verify-emails` | Unlock GTME | Verifies emails (free route with Reoon, or your own ZeroBounce key), builds the verified send list |
 | `clay-table-planner` | Tim Yakubson | Plans a Clay table with Input, Clay Action, Output before building |
 | `load-sequencer` | Unlock GTME | 12 point pre-send gate, import file or paused campaign, never starts sending |
 | `sync-calls` | Unlock GTME | Call recorder (Fathom recommended) to `clients/<slug>/calls/` and proposed `client.md` updates |
@@ -233,12 +234,13 @@ Something not working? Read `context/troubleshooting.md` before asking for help.
 | `setup-obsidian` | Unlock GTME | Install Obsidian and open `brain/` as your second brain |
 | `skill-audit` | Unlock GTME | Quarterly skill review: duplicates, unused, stale, risky |
 | `/catch-up` | Unlock GTME | Morning command: ranks what needs you across all clients |
-| `playbooks/hafsa-khalid-copywriting.md` | Hafsa Khalid | Research-first copywriting rules, 4C check, Segment/Message/Offer, testing rules |
+| `playbooks/hafsa-khalid-copywriting.md` | Hafsa Khalid | Reading material: research-first copywriting, Segment/Message/Offer and testing rules. Feeds strategy and reporting. The `copywriter` skill follows Tim's method, not this playbook |
 | `new-client` | GTM List Lab | Interviews you or reads a site to build client.md |
 | `offer-builder` / `/offer` | GTM List Lab | Forces the offer into a cold-email-ready, risk-reversed shape |
 | `list-builder` | GTM List Lab | Builds scored company/contact lists via Clay or free research |
 | `new-campaign` | GTM List Lab | Turns client.md + list into a segment and 3-email sequence brief |
-| `copywriter` | GTM List Lab | Writes the actual email copy to spec |
+| `copywriter` | Tim Yakubson | Writes the email sequence from the client's style guide, never invents a fact, 5 person preview first |
+| `spintax` | Tim, adapted from growthenginenowoslawski/coldoutboundskills (MIT) | Adds wording variants for deliverability and checks every combination |
 | `campaign-report` / `/report` | GTM List Lab | Turns a campaign export into reply/meeting numbers plus next actions |
 | `handoff` / `/handoff` | GTM List Lab | Saves session context so nothing is lost between chats |
 | `find-skills` / `/find-skills` | GTM List Lab | Finds and installs new public skills from GitHub, with your approval |
@@ -281,7 +283,7 @@ Before you're allowed to call a GTM project "set up," you should have:
 Where the playbooks disagree with how we work, these win:
 
 - **No em dashes or en dashes, ever, and no dashes as connectors.** Hafsa's guide suggests a "regular dash" and dashes for imperfection. We use commas, full stops and brackets instead. For the "light imperfection" she wants, use a sentence starter like "And" or one bracketed thought.
-- **Under 80 words in the email body** unless a test shows longer wins (Hafsa has no fixed word count).
+- **Word counts come from the client's `style_guide.json`.** If it is silent: email 1 50 to 120 words, email 2 40 to 100, email 3 25 to 60.
 - **Reading level:** plain words, aim for a 12-year-old. Her sources say 10-year-old, 12-year-old and 10th grade, so this is the middle one.
 - **Free first.** Free sources and free plans before paid tools, paid only with approval and a 10 row test.
 - **Recontact window:** 14 to 30 days between touches to the same person, 3 attempts maximum, never recontact an unsubscribe, a stop reply, a hard bounce or a plain "not interested".

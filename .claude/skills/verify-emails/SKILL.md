@@ -23,6 +23,16 @@ No verified status, no send. Verification is cheaper bought directly with the pe
 7. Contact data is personal data. Keep files inside the client folder in a private repo.
 8. No em dashes or en dashes.
 
+## Free route: Reoon (no API key, no script spend)
+
+Tim's recommendation in the walkthrough video: start with **Reoon** (https://www.reoon.com/email-verifier/). Its page offers up to 600 free verifications a month (20 a day plus 100 credits at sign-up, no card), a CSV upload for bulk checks, and a one-time credit pack if you outgrow it. For a lifetime deal see https://appsumo.com/products/reoon-email-verifier/ (check the price and terms on the page before buying, they change).
+
+1. Student: open Reoon, upload `clients/<client>/lists/<date>-contacts.csv`, download the results CSV.
+2. Run `python3 -I .claude/skills/verify-emails/scripts/import_reoon.py <contacts.csv> <reoon-results.csv>`. It adds `email_status` and writes `<name>-verified.csv`. It prints every Reoon status it saw, so check the mapping against what Reoon shows you. It was tested on invented files only.
+3. Continue from the send list step below. Only `verified` goes out.
+
+Also run a **catch-all verifier** on the `catch-all` rows if you want to send to them later. Catch-alls accept any address, so an ordinary verifier cannot tell if the person exists. Keep them out of the first send either way.
+
 ## Steps
 
 1. Pick the file, normally `clients/<client>/lists/<date>-contacts.csv` from `contact-data`. It needs an `email` column.

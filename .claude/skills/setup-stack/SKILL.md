@@ -51,7 +51,7 @@ Everyone brings their own tools. This skill finds out what the person already ha
    | LinkedIn tool (default only) | multichannel. Also chosen per client | None yet |
    | Domains and mailboxes | `inbox-deliverability` | InboxKit through the community white label, links and videos in `.claude/skills/inbox-deliverability/references/inboxkit-setup.md` |
    | CRM | tracking replies and deals | A spreadsheet |
-   | Database | `connect-supabase` and `loop-gtm` | Not yet. Add at 3+ clients or any 100k+ TAM |
+   | Database | `connect-supabase` and `loop-gtm` | Not yet. Add at 3+ clients or 50k+ contacts per month reached out to |
    | Clay | tables and enrichment | Free plan, own account |
 
 5. For each tool they have, write a row with: tool, plan (free or paid, if they know), what it is used for, and the `.env` variable name (use the names in `.env.example`, add a new one if needed).
@@ -83,7 +83,7 @@ In the Unlock GTME cohort: <yes / no>
 | Email verification | none yet | | | contact-data | | |
 | Sequencer | | | | loop-gtm, sending | | |
 | CRM | | | | | | |
-| Database | none yet (add at 3+ clients or 100k+ TAM) | | | | | |
+| Database | none yet (add at 3+ clients or 50k+ contacts per month reached out to) | | | | | |
 
 ## Notes
 - Anything that does not fit the table, including other tools the person uses:

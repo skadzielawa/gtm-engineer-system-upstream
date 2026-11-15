@@ -1,0 +1,55 @@
+{
+  "_doc": "Example style guide for the invented client Example Co.",
+  "client_id": "example-co",
+  "tone": "Friendly, plain, a bit playful. Talks like a café owner, not a software company.",
+  "sentence_structure": "Short sentences. One idea per sentence. No dashes. Max 2 sentences per paragraph. Blank line between paragraphs. About 3 lines about them for every 1 about us.",
+  "copy_strategy": "Observation plus give first. Observation: they are hiring. Give: free 30 day setup.",
+  "word_count_targets": {
+    "email_1": "50-120 words",
+    "email_2": "40-100 words",
+    "email_3": "25-60 words"
+  },
+  "subject_line_style": {
+    "format": "lowercase, 2-5 words, no brackets, emojis or exclamation marks",
+    "patterns": [],
+    "examples": [
+      "rota on sundays"
+    ]
+  },
+  "opener_pattern": {
+    "email_1": "Saw {{company_name}} is hiring baristas.",
+    "notes": "Neutral observation first, then a pain led guess. Never quote headcount or revenue. Never name our company in the opener."
+  },
+  "credibility_line": {
+    "email_1": "none",
+    "notes": "Required or optional?"
+  },
+  "cta": {
+    "email_1": "Worth a look for {{company_name}}?",
+    "email_2": "{{soft ask}}",
+    "email_3": "{{soft nudge, for example: Say the word and I'll send it}}",
+    "notes": "No calendar link and no 'book a call' in emails 1 and 2."
+  },
+  "banned_phrases": [
+    "I hope this finds you well",
+    "just following up",
+    "circling back",
+    "quick follow-up",
+    "touch base",
+    "synergy",
+    "game changer",
+    "revolutionary",
+    "limited spots"
+  ],
+  "banned_punctuation": "No em dash, no en dash, no double hyphen, no exclamation marks.",
+  "uk_english": false,
+  "variable_slots": {
+    "first_name": "",
+    "company_name": "clean company name from the list"
+  },
+  "competitor_constraint": "Only name a competitor or tool that appears in a real field for that person. Never from memory.",
+  "proof_constraint": "Only proof written in client.md. No invented numbers, customers or scarcity claims.",
+  "spintax": "Syntax for this client's sequencer (PlusVibe {{random|a|b}}, SmartLead and Instantly {a|b}). Never spin variables, numbers or names.",
+  "email_templates": {},
+  "example_emails": []
+}

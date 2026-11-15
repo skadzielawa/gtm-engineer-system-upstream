@@ -59,7 +59,7 @@ flowchart LR
 - **Claude Code** is the operator. It reads your context, runs skills and helps you build lists, offers, copy and reports.
 - **GitHub** is the filing cabinet. Keep the repo **private**: it holds lists, call notes and contact data.
 - **Your tools** do the specialist work. They differ by person and by client, so they are recorded in `STACK.md` (your defaults) and `clients/<client>/tools.md` (per client).
-- **Supabase** is optional memory. It is worth it at 3+ clients or any 100k+ TAM, because it stops you paying to find and verify the same people twice.
+- **Supabase** is optional memory. It is worth it at 3+ clients or 50k+ contacts per month reached out to, because it stops you paying to find and verify the same people twice.
 
 They do not replace Clay, a sequencer or a CRM. They hold the context and the memory that make those tools work together.
 
@@ -88,6 +88,6 @@ Safety rules that never bend: unsubscribes, "stop" replies, hard bounces, compla
 
 **Level 3: sending.** Domains, mailboxes and warmup with `inbox-deliverability`, a sequencer chosen per client, and `load-sequencer` with the 12 point check. Loaded paused, started by you.
 
-**Level 4: the loop.** `loop-gtm`, with a database and a scheduled agent. Worth it at 3+ clients or a 100k+ TAM.
+**Level 4: the loop.** `loop-gtm`, with a database and a scheduled agent. Worth it at 3+ clients or 50k+ contacts per month reached out to.
 
 When you are unsure what to do next, finish the Level you are on before adding a new tool. If something breaks, see `context/troubleshooting.md`.

@@ -20,7 +20,7 @@ Students in the cohort hit the same wall: 100+ skills and no idea which one to p
 | Get emails and phones | `contact-data` | a people list |
 | Verify emails | `verify-emails` | contacts with emails |
 | Plan the campaign | `new-campaign` | strategy, list |
-| Write the emails | `copywriter` (then `humanizer`) | brief |
+| Write the emails | `copywriter` (then `humanizer`, then `spintax`) | brief, `style_guide.json` |
 | Buy domains and mailboxes, check DNS and warmup | `inbox-deliverability` | `tools.md`, the InboxKit videos |
 | Get ready to send | `load-sequencer` | verified send list, copy, a passed deliverability check |
 | Pull call notes into the client | `sync-calls` | a call recorder |

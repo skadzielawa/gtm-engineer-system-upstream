@@ -30,7 +30,7 @@ The bucket decides how many client folders get built and who they are built for.
 3. Say the bucket in one sentence and what it means for the repo:
    - **A, Founder:** one client folder, it is their own business. Run Phase 1 on their own product even though they think they know it.
    - **B, In-house:** one client folder, the client is their employer. Use internal case studies and CRM data in MPH Step 1. Do not just accept marketing's personas.
-   - **C, Agency:** one folder per client, Phase 1 run in full for every client, never copied between clients. At 3+ clients or any 100k+ TAM, offer `connect-supabase`.
+   - **C, Agency:** one folder per client, Phase 1 run in full for every client, never copied between clients. At 3+ clients or 50k+ contacts per month reached out to, offer `connect-supabase`.
    - **D, Job-seeker:** one practice client folder, a real company they know, a pro-bono client, or a real company publicly known to need outbound help. Never an invented one. The strategy.md and client.md become their portfolio.
 4. Bucket D only: help them choose the practice client. Offer the three options in order of preference from the guide. Do not move on until they name a real company.
 5. Write `BUCKET.md` in the repo root using the template below. Show it and ask: "Anything wrong?"
@@ -45,7 +45,7 @@ Bucket: <A, B, C or D> (<name>)
 Date set: <date>
 Client folders planned: <number>
 First client: <name, or "practice client still to choose">
-Supabase: <not yet / set up when 3+ clients or 100k+ TAM>
+Supabase: <not yet / set up when 3+ clients or 50k+ contacts per month reached out to>
 Notes: <anything that does not fit neatly, e.g. "also running my own startup, Bucket A folder alongside">
 ```
 

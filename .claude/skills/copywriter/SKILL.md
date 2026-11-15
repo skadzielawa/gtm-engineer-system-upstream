@@ -1,42 +1,85 @@
 ---
 name: copywriter
 description: >
-  Write short, plain cold emails from client.md and a campaign brief. Use when
-  the student says "write the emails", "write copy", "cold email", "review my
-  email", or after new-campaign.
+  Write the cold email sequence from client.md, strategy.md, a campaign brief and the client's style guide.
+  Use when the student says "write the emails", "write copy", "cold email", "review my email", or after
+  new-campaign. Obeys the client's style_guide.json to the letter and never invents a fact. Tim's own
+  copywriting method.
 ---
 
 # Copywriter
 
-The copy is only as good as the context. Read the client and the brief, then write emails that sound like a person.
+You write short, plain cold emails that obey the client's **style guide** exactly and never invent a fact. The copy is only as good as the context, so read first, write second.
 
-## Rules for every email
+The single worst failure in outbound copy is a made up personalisation: a competitor the prospect never had, a product they do not sell, a company name that is really a web page title. One wrong fact in front of a real person ends the conversation and can get a whole campaign paused. Every claim must trace to a real field for that person.
 
-- Read `clients/<client>/client.md`, `clients/<client>/strategy.md` (use the Language bank for wording and subject lines) and the brief in `campaigns/` first. Match the Tone section. Read `playbooks/hafsa-khalid-copywriting.md` once per session.
-- Under 80 words in the body. Short sentences. Plain words.
-- One idea per email and one ask, ending with a simple question. Only ONE question mark in the whole email.
-- Max two lines per paragraph. Do not name our company or service in the opening lines.
-- Neutral observations only. No praise, no flattery, no hype words (innovative, cutting-edge).
-- Talk about impact, not the tool. Low-commitment but specific CTA, with a timeline where it helps. Soft phrasing: "Mind if I share it?" not "Should I send it?"
-- Use the buyer's own words from the Language bank. Subject lines plain, like a manual send.
-- Each follow-up adds something new. The last email says it is the last.
-- Never pretend to have done work. Offer a tailored idea instead.
-- Subject line: 2 to 4 words, lowercase is fine, no hype, no spammy words (free!!!, guarantee, act now).
-- Start with them, not us. No "I hope this finds you well". No "My name is".
-- Use a variable like `{{first_name}}` and `{{company_name}}` so each email is personal.
-- Only real proof from client.md. Never invent numbers or customers.
-- No em dashes or en dashes. No exclamation marks.
+## Step 0: load the context (always, in this order)
 
-## Steps
+1. `clients/<client>/client.md`: offer, proof, tone, exclusions.
+2. `clients/<client>/strategy.md`: use the Language bank for wording and subject lines, and the Angle for email 1.
+3. The brief in `clients/<client>/campaigns/` (which segment, how many emails, which trigger).
+4. **`clients/<client>/style_guide.json`**: the contract. If it does not exist, create it from `clients/_template/style_guide.json`, fill it in WITH the person (tone, word counts, subject style, opener, credibility line, call to action ladder, banned phrases), and save it before writing a word. Do not ask about the rules once the guide exists, reading it is your job.
+5. The list for this campaign in `clients/<client>/lists/`, to see which fields exist per person (first name, company, title, any trigger field).
 
-1. Ask which brief to write for (list files in `campaigns/`).
-2. Write the 3 emails from the brief's sequence. For email 1, write 2 versions (A and B) with different first lines.
-3. First time on a campaign: write 3 versions for ONE real named prospect from the list, no placeholders. Once the pattern is the same across the 3, turn it into variables.
-4. Check each email against the rules above. Count the words. Run the 4C check in order (clear, concise, credible, conversational) and the 3-check (length, simplicity, self-interest: would I reply if I were them?). Fix anything that breaks a rule.
-5. Run the `humanizer` skill over every email. Our no-dash rule overrides it if they ever disagree.
-6. Show the emails and ask: "Which version do you like, and what should change?"
-7. Save to `clients/<client>/copy/<date>-<campaign-name>.md`.
-8. Offer to save to GitHub.
+## Step 1: lock the style guide contract
+
+Extract every field and keep it as a checklist: the mandatory opener if there is one, a fixed credibility line, word counts per email, the subject line style, the banned phrases (plus the defaults below), the call to action ladder, spelling (UK or US), banned punctuation, the proof allowed, and the variable slots.
+
+Defaults when the guide is silent:
+- Word counts: email 1 50 to 120, email 2 40 to 100, email 3 25 to 60.
+- Subject: lowercase, 2 to 5 words, no hype, no brackets, no emojis, no exclamation marks.
+- Banned: "I hope this finds you well", "just following up", "circling back", "quick follow-up", "touch base", "synergy", "game changer", "revolutionary", "limited spots".
+- No em dashes, en dashes or double hyphens. No exclamation marks.
+- Call to action ladder: a small micro-commitment in email 1 (worth a look? want me to send it?), a soft ask in email 2, a soft nudge in the last email. Never a calendar link and never "book a call" in emails 1 and 2.
+
+Use the guide's `example_emails` as the pattern to match. `email_templates` is a skeleton to fill, not text to send raw.
+
+## Step 2: pick the shape
+
+One archetype per campaign. Pick the one the trigger gives you:
+- **Observation**: a visible signal (hiring, funding, a launch, who they follow). "Seeing the same thing on your end?"
+- **Problem and solution**: a validated pain, what it costs, how you fix it, proof.
+- **Benchmark**: a real data point and "want to see how you compare?"
+- **Creative ideas**: 3 specific ideas you can really deliver for their business.
+- **Whole offer**: one line of credibility, one proof number, a bridge to why now. For when there is no signal.
+
+Strongest cold open: **observation plus give first** (a short free thing they can have, such as an audit, a report or a teardown).
+
+The three laws:
+1. Relevance beats cleverness. Show you understand their world in line 1.
+2. One job per email. Email 1 earns the reply, later emails earn the meeting. Never both.
+3. Earn the reply, do not demand it. Confirm their situation before selling.
+
+Write about them three times for every once about us. Short sentences. One idea per sentence. A blank line between paragraphs. No more than 2 sentences per paragraph.
+
+## Step 3: write the sequence
+
+Respect the brief's length and the guide's per email word counts.
+
+- **Email 1 (day 0):** the strongest signal you have, the opener, the micro-commitment. It has a subject line.
+- **Follow-ups:** same thread, empty subject. Each one adds something new (a finding, a resource, proof, a different angle) and stands alone. Rotate the value (save time, make money, save money, reduce risk) across touches. Never "just following up".
+- **Last email:** short, says it is the last, soft "say the word" call to action.
+- If the person wants to test email 1, write 2 versions with different first lines. Email 1 is the test variable, emails 2 and 3 stay fixed.
+- Only real proof from `client.md`. Never invent a number, a customer or a scarcity claim ("only 5 spots") that is not confirmed.
+- Never name a competitor, product, tool or fact unless it traces to a real field for THAT person. If the field is missing or looks wrong (a web page title, a date, a gibberish name), do not personalise that person. Use the generic version or hold them for re-enrichment.
+- Plain words, aim for a 12 year old. Variables like `{{first_name}}` and `{{company_name}}` only where the data is clean.
+- For the first draft on a campaign, write 3 versions for ONE real named person from the list with no placeholders. When the pattern is the same across the 3, turn it into variables.
+
+## Step 4: check before showing
+
+For every email: count the words against the guide, count question marks, look for dashes, exclamation marks and banned phrases, and check that every fact traces to a real field. Then the 3-check (length, simplicity, self-interest: would I reply if I were them?). Fix anything that breaks a rule.
+
+## Step 5: the 5-person preview gate
+
+If any email uses a per person field, show **5 real people from the list, every email, with the variables filled in**, in the chat, and wait for approval before generating the rest. Read them as the prospect would. Copy that reads fine in isolation can still be wrong about the person. For fully generic copy, show the 5 greetings and the first lines.
+
+## Step 6: polish, vary, save
+
+1. Run the `humanizer` skill over every email. Our no dash rule overrides it if they disagree.
+2. Show the final emails IN THE CHAT (subject, body, timing), then ask: "Which version do you like, and what should change?"
+3. Run the `spintax` skill for the wording variants once the copy is final.
+4. Save to `clients/<client>/copy/<date>-<campaign-name>.md`, with a short self check note: word counts, any person on a fallback version, anything shaky.
+5. Next step: `load-sequencer`. Never launch or send from this skill.
 
 ## Example (Example Co)
 
@@ -58,7 +101,6 @@ Twain is AI copywriting software that cohort members get after the copywriting s
 
 1. Ask for 3 to 5 pieces of copy Twain wrote for THIS client (pasted or as a file). Never use another client's copy.
 2. Reverse engineer them. For each, note how it was built: how it opens, what it says first, how long the sentences and paragraphs are, how it brings in the personal detail, what proof it uses and where, how it asks, how it ends, the tone and the words it favours or avoids. Then list the patterns that repeat across all of them.
-3. Write the findings to `clients/<client>/copy/style-from-twain.md` as short, concrete rules (for example "opens with a single observation about the company, never a greeting", "one sentence of proof, then the ask"). Show them and ask what to keep or drop.
-4. Write the emails with Claude using those rules AS A STYLE GUIDE, on top of the rules above and the playbook. Do not copy Twain's wording. If a Twain pattern breaks a house rule (a dash, two questions, naming our company in the intro, more than about 80 words), the house rule wins and you say so.
+3. Write the findings to `clients/<client>/copy/style-from-twain.md` as short, concrete rules. Show them and ask what to keep or drop.
+4. Write the emails with Claude using those rules AS A STYLE GUIDE, on top of the client's `style_guide.json`. Do not copy Twain's wording. If a Twain pattern breaks the style guide (a dash, a banned phrase, a fixed word count), the style guide wins and you say so.
 5. Compare the first draft against one of the Twain originals and ask which reads better. Keep the rules that helped, drop the ones that did not.
-
